@@ -1,0 +1,6 @@
+id=vivo_motor_hal_overdrive
+name=Vivo X Fold3 Pro 震动 HAL 过驱补丁
+version=v1.0.0
+versionCode=1
+author=FuXiang
+description=移除 vivo X Fold3 Pro OriginOS 7 震动 HAL 的 1.0 上限校验（内存补丁，不写分区）。需搭配 vivo-motor-lsp v1.3.0+ 的「突破 1.0（KSU）」开关。仅测试于 V2337A / PD2337。

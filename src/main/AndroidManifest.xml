@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="dev.dsh.vivomotor"
+    android:versionCode="20"
+    android:versionName="1.6.0">
+
+    <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="36" />
+
+    <!-- Private, same-signature permission protecting the UI -> system_server settings broadcast. -->
+    <permission
+        android:name="dev.dsh.vivomotor.permission.WRITE_TUNING"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="dev.dsh.vivomotor.permission.WRITE_TUNING" />
+
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Granted once with: adb shell pm grant dev.dsh.vivomotor android.permission.WRITE_SECURE_SETTINGS
+         Used only for the module's own UI preference keys in Settings.Secure. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:icon="@drawable/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- LibXposed service bridge used by LSPosed for module status / scope info. -->
+        <provider
+            android:name="io.github.libxposed.service.XposedProvider"
+            android:authorities="dev.dsh.vivomotor.XposedService"
+            android:exported="true" />
+    </application>
+</manifest>

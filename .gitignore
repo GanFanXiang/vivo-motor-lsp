@@ -1,0 +1,24 @@
+# build outputs and logs
+/build/
+/build-last.log
+/dist/*.idsig
+
+# local tooling caches
+/.gradle/
+/.kotlin/
+/.jadx/
+/local.properties
+
+# device pull / analysis scratch (not part of the source tree)
+/research/framework*.apk
+/research/framework*.jar
+/research/services*.jar
+/research/framework-x/
+/research/services-x/
+/research/lspdb/
+/research/lspdb_edit/
+/research/viblib/*.so
+/research/viblib/vendor.vivo.hardware.vibrator.custom.service
+/research/viblib/*.patched
+/research/*.txt
+/research/*.db
